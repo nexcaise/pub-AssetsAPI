@@ -46,6 +46,7 @@ jobs:
       # ------------------
 
       - name: Configure CMake
+        working-directory: examples/cpp
         run: |
           cmake \
             -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup_ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
@@ -56,9 +57,11 @@ jobs:
             -S .
 
       - name: Build
+        working-directory: examples/cpp
         run: cmake --build build --config Release -j"$(nproc)"
 
       - name: Prepare release package
+        working-directory: examples/cpp
         run: |
           set -e
           rm -rf dist
@@ -78,7 +81,7 @@ jobs:
         with:
           name: ExampleAssetsAPI-package-${{ github.sha }}
           path: |
-            dist/*.zip
+            examples/cpp/dist/*.zip
           retention-days: 1
 
       # ------------------
