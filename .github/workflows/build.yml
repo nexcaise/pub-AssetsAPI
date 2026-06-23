@@ -49,7 +49,7 @@ jobs:
         working-directory: examples/cpp
         run: |
           cmake \
-            -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup_ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
+            -DCMAKE_TOOLCHAIN_FILE=${{ steps.ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=${{ env.ANDROID_ABI }} \
             -DANDROID_PLATFORM=${{ env.ANDROID_PLATFORM }} \
             -DCMAKE_BUILD_TYPE=Release \
