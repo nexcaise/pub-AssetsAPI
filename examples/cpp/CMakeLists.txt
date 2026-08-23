@@ -16,7 +16,7 @@ FetchContent_MakeAvailable(fmt)
 FetchContent_Declare(
     preloader_android
     GIT_REPOSITORY https://github.com/LiteLDev/preloader-android.git
-    GIT_TAG main
+    GIT_TAG 0.1.20
 )
 
 FetchContent_GetProperties(preloader_android)
